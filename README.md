@@ -6,17 +6,17 @@
 
 AfterCode 是面向 Codex 开发者的开源、需求级实现讲解工具。它将一次需求中的相关 Git 变更整理成可以点进源码的中文报告，帮助你理解 AI 写出的代码、准备技术评审，以及沉淀可复用的开发手记。
 
-**[直接下载安装包（.tgz）](https://github.com/nexuewen/AfterCode/releases/download/v0.1.0/aftercode-0.1.0.tgz) · [免安装阅读示例报告](examples/report.md)**
+**[立即体验在线演示（免安装）](https://nexuewen.github.io/AfterCode/?lang=zh) · [直接下载安装包（.tgz）](https://github.com/nexuewen/AfterCode/releases/download/v0.1.0/aftercode-0.1.0.tgz) · [免安装阅读示例报告](examples/report.md)**
 
-> v0.1.0 技术预览版 · MIT · 目标平台 Windows 10/11 原生桌面。当前界面和生成的报告均为中文。真实 Codex Desktop、账号额度及付费模型仍待实机验证。
+> v0.1.0 技术预览版 · MIT · 目标平台 Windows 10/11 原生桌面。当前本地产品界面和生成的报告均为中文。真实 Codex Desktop、账号额度及付费模型仍待实机验证。
 
 ![AfterCode 演示：在交互式流程图、源码快照和技术问答之间切换](examples/demo.gif)
 
 ## 快速体验：无需模型、无需自己的项目
 
-不想先安装？直接看上面的演示 GIF 或 [完整示例 Markdown](examples/report.md)。
+不想先安装？[打开在线交互演示](https://nexuewen.github.io/AfterCode/?lang=zh)，点击流程图、查看源码快照、展开技术问答。无需安装、登录或模型调用；演示使用合成示例，不读取你的项目或账户，也不生成新报告。也可以观看上面的 GIF 或阅读 [完整示例 Markdown](examples/report.md)。
 
-想点击流程图体验？只需先安装 Node.js（最低 22.13，推荐 24 LTS），按以下步骤在 Windows 10/11 试用。
+想体验本地工作台？只需先安装 Node.js（最低 22.13，推荐 24 LTS），按以下步骤在 Windows 10/11 试用。
 
 1. 从 [v0.1.0 Release](https://github.com/nexuewen/AfterCode/releases/tag/v0.1.0) 下载 Assets 中的 [`aftercode-0.1.0.tgz`](https://github.com/nexuewen/AfterCode/releases/download/v0.1.0/aftercode-0.1.0.tgz)。
 2. 在下载目录打开 PowerShell，安装并启动：
@@ -28,7 +28,7 @@ AfterCode 是面向 Codex 开发者的开源、需求级实现讲解工具。它
 
 3. 浏览器会打开本地工作台（`http://127.0.0.1:48321`）。点击“示例报告”，选择流程图节点、点击“查看源码”，再试试技术问答与“导出 Markdown”。也可以直接访问 [本地示例报告](http://127.0.0.1:48321/#sample)（服务启动后可用）。
 
-首次体验内置示例不需要 Git 项目、Codex 登录、Hooks、API Key 或模型调用。安装依赖可能需要网络；`aftercode open` 会同时启动后台队列，如果已有待处理的真实任务，可能触发模型分析。仅想免模型体验时，请在没有待处理任务的新安装环境进行，或直接读静态示例。
+首次体验内置示例不需要 Git 项目、Codex 登录、Hooks、API Key 或模型调用。安装依赖可能需要网络；`aftercode open` 会同时启动后台队列，如果已有待处理的真实任务，可能触发模型分析。仅想免模型体验时，请在没有待处理任务的新安装环境进行，或使用 [在线演示](https://nexuewen.github.io/AfterCode/?lang=zh)、阅读静态示例。
 
 当前提供的是 GitHub Release 的 npm 安装归档，不需要从源码编译；这里不假定 npm Registry 已发布同名包。
 

@@ -6,17 +6,17 @@
 
 AfterCode is an open-source, feature-level implementation walkthrough tool for Codex developers. It turns related Git changes into a Chinese-language report with clickable source references, helping you understand AI-written code, prepare for reviews, and keep a reusable engineering journal.
 
-**[Download the installable archive (.tgz)](https://github.com/nexuewen/AfterCode/releases/download/v0.1.0/aftercode-0.1.0.tgz) · [Read the sample without installing](examples/report.md)**
+**[Try the live demo (no installation)](https://nexuewen.github.io/AfterCode/?lang=en) · [Download the installable archive (.tgz)](https://github.com/nexuewen/AfterCode/releases/download/v0.1.0/aftercode-0.1.0.tgz) · [Read the sample without installing](examples/report.md)**
 
-> v0.1.0 technical preview · MIT · Targets native Windows 10/11 desktop. The current UI and generated reports are in Chinese. Real Codex Desktop integration, account quotas, and paid model providers still need hands-on validation.
+> v0.1.0 technical preview · MIT · Targets native Windows 10/11 desktop. The current local product UI and generated reports are in Chinese. Real Codex Desktop integration, account quotas, and paid model providers still need hands-on validation.
 
 ![AfterCode demo: switch between an interactive flowchart, source snapshots, and technical Q&A](examples/demo.gif)
 
 ## Quick tour: no model or project required
 
-Not ready to install? Watch the GIF above or read the [complete sample Markdown](examples/report.md).
+Not ready to install? [Open the interactive demo](https://nexuewen.github.io/AfterCode/?lang=en) to explore the flowchart, source snapshots, and technical Q&A. No installation, sign-in, or model calls are required. The demo uses a synthetic sample, does not read your project or account, and does not generate new reports. You can also watch the GIF above or read the [complete sample Markdown](examples/report.md).
 
-To explore the interactive report on Windows 10/11, install Node.js first (22.13 or later; 24 LTS recommended).
+To try the local workspace on Windows 10/11, install Node.js first (22.13 or later; 24 LTS recommended).
 
 1. Download [`aftercode-0.1.0.tgz`](https://github.com/nexuewen/AfterCode/releases/download/v0.1.0/aftercode-0.1.0.tgz) under Assets on the [v0.1.0 release page](https://github.com/nexuewen/AfterCode/releases/tag/v0.1.0).
 2. Open PowerShell in the download directory, install, and launch:
@@ -28,7 +28,7 @@ To explore the interactive report on Windows 10/11, install Node.js first (22.13
 
 3. Your browser opens the local workspace (`http://127.0.0.1:48321`). Click “示例报告” (Sample report), select a flowchart node, click “查看源码” (View source), expand the technical Q&A, and try “导出 Markdown” (Export Markdown). You can also open the [local sample report](http://127.0.0.1:48321/#sample) once the service is running.
 
-The built-in sample needs no Git project, Codex login, Hooks, API key, or model call on a first run. Installing dependencies may require internet access. Because `aftercode open` also starts the background queue, existing pending real tasks may trigger model calls. For a model-free tour, use a fresh installation environment with no pending tasks, or read the static example.
+The built-in sample needs no Git project, Codex login, Hooks, API key, or model call on a first run. Installing dependencies may require internet access. Because `aftercode open` also starts the background queue, existing pending real tasks may trigger model calls. For a model-free tour, use a fresh installation environment with no pending tasks, try the [online demo](https://nexuewen.github.io/AfterCode/?lang=en), or read the static example.
 
 This is an npm-installable archive published on GitHub Releases; no source build is required. These instructions do not assume that a package of the same name has been published to the npm registry.
 
