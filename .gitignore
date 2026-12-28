@@ -2,3 +2,6 @@ node_modules/
 dist/
 public/
 *.tgz
+
+bench-results/
+bench-report.html

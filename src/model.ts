@@ -13,7 +13,7 @@ export async function key(cfg: Config) {
   const { AsyncEntry } = await import("@napi-rs/keyring");
   return new AsyncEntry("AfterCode", cfg.provider + "@" + cfg.base);
 }
-function cli(prompt: string, json: string) {
+function cli(prompt: string, json: string, model?: string) {
   const dir = mkdtempSync(join(tmpdir(), "aftercode-"));
   writeFileSync(join(dir, "schema.json"), json);
   return new Promise<string>((resolve, reject) => {
@@ -21,6 +21,7 @@ function cli(prompt: string, json: string) {
       "codex",
       [
         "exec",
+        ...(model ? ["--model", model] : []),
         "--skip-git-repo-check",
         "--ephemeral",
         "--sandbox",
@@ -67,7 +68,7 @@ export async function ask<T extends z.ZodType>(
     "\n" +
     JSON.stringify(data);
   let output: string;
-  if (cfg.provider === "codex") output = await cli(prompt, json);
+  if (cfg.provider === "codex") output = await cli(prompt, json, cfg.model);
   else {
     const url = new URL(cfg.base!);
     if (

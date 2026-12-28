@@ -2,6 +2,8 @@
 
 [中文](README.md) · [Download v0.1.0](https://github.com/nexuewen/AfterCode/releases/tag/v0.1.0) · [Sample report](examples/report.md) · [Contributing](CONTRIBUTING.md)
 
+[AfterCode Bench · 30 synthetic cases and offline replay](benchmark/README.md#english-quick-start) (build from source)
+
 **Your AI wrote the code. Can you explain how it works?**
 
 AfterCode is an open-source, feature-level implementation walkthrough tool for Codex developers. It turns related Git changes into a Chinese-language report with clickable source references, helping you understand AI-written code, prepare for reviews, and keep a reusable engineering journal.

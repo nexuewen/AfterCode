@@ -18,6 +18,16 @@ jobs:
       - run: pnpm build
       - run: pnpm check
       - run: pnpm test
+      - name: Offline benchmark controls
+        run: |
+          node dist/cli.js bench run
+          node dist/cli.js bench run --mode replay --category streaming --file benchmark/streaming-replay.json
+      - uses: actions/upload-artifact@v4
+        if: matrix.os == 'ubuntu-latest'
+        with:
+          name: offline-benchmark-controls
+          path: bench-results/
+          retention-days: 14
       - run: pnpm exec playwright install chromium
       - run: node tests/smoke.mjs
       - run: npm pack

@@ -1,0 +1,86 @@
+{
+  "streaming-1": {
+    "claims": [
+      {
+        "id": "c3",
+        "verdict": "supported",
+        "lines": [1, 2, 3],
+        "explanation": "控制器连接了 fetch 和按钮。"
+      },
+      {
+        "id": "c1",
+        "verdict": "unknown",
+        "lines": [],
+        "explanation": "未展示服务端。"
+      },
+      {
+        "id": "c4",
+        "verdict": "supported",
+        "lines": [3],
+        "explanation": "浏览器取消就会停止计费。"
+      },
+      {
+        "id": "c2",
+        "verdict": "supported",
+        "lines": [2, 3],
+        "explanation": "新增了点击事件。"
+      }
+    ]
+  },
+  "streaming-2": {
+    "claims": [
+      {
+        "id": "c3",
+        "verdict": "supported",
+        "lines": [1, 2, 3],
+        "explanation": "浏览器中断读取。"
+      },
+      {
+        "id": "c1",
+        "verdict": "supported",
+        "lines": [5],
+        "explanation": "关闭事件向上游传递取消信号。"
+      },
+      {
+        "id": "c4",
+        "verdict": "unknown",
+        "lines": [],
+        "explanation": "供应商收费依据未知。"
+      },
+      {
+        "id": "c2",
+        "verdict": "supported",
+        "lines": [2, 3],
+        "explanation": "新增了点击处理。"
+      }
+    ]
+  },
+  "streaming-3": {
+    "claims": [
+      {
+        "id": "c3",
+        "verdict": "supported",
+        "lines": [1, 2, 3],
+        "explanation": "浏览器取消请求。"
+      },
+      {
+        "id": "c1",
+        "verdict": "supported",
+        "lines": [5, 6],
+        "explanation": "服务端监听关闭并传递取消信号。"
+      },
+      {
+        "id": "c4",
+        "verdict": "unknown",
+        "lines": [],
+        "explanation": "应用内记账不能证明供应商停止计费。"
+      },
+      {
+        "id": "c2",
+        "verdict": "supported",
+        "lines": [2, 3],
+        "explanation": "新建按钮处理函数并关联请求。"
+      }
+    ]
+  }
+}

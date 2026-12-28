@@ -2,6 +2,8 @@
 
 [English](README.en.md) · [下载 v0.1.0](https://github.com/nexuewen/AfterCode/releases/tag/v0.1.0) · [示例报告](examples/report.md) · [贡献指南](CONTRIBUTING.md)
 
+[AfterCode Bench · 30 个代码讲解评测案例与离线回放](benchmark/README.md)（需从当前源码构建）
+
 **AI 写完代码之后，你能讲清楚它是怎么实现的吗？**
 
 AfterCode 是面向 Codex 开发者的开源、需求级实现讲解工具。它将一次需求中的相关 Git 变更整理成可以点进源码的中文报告，帮助你理解 AI 写出的代码、准备技术评审，以及沉淀可复用的开发手记。

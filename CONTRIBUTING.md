@@ -11,3 +11,5 @@ Keep tests deterministic with synthetic data. Never attach real session logs, da
 3. Confirm notification click-through, read-only Codex execution, no recursive events, history after restart and offline Markdown. Recheck with an explicitly selected API and Windows Credential Manager.
 4. Test two concurrent worktrees, a dropped network connection, a retry, and uninstall while preserving unrelated hooks.
 5. For five real features prepare five factual questions each before reading. Score the developer after three minutes without the report. Target at least four correct per feature. Record misses and compare against source.
+
+For evaluation cases, follow the [AfterCode Bench guide](benchmark/README.md). Use original synthetic snippets and test all three variants with the same question. Keep reference answers out of model inputs.

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { register } from "./benchmark/cli.js";
 import { Command } from "commander";
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { homedir } from "node:os";
@@ -178,6 +179,7 @@ function server() {
   serve({ fetch: app.fetch, port: 48321, hostname: "127.0.0.1" });
 }
 const program = new Command().name("aftercode");
+register(program, config);
 program.command("init").action(() => install(true));
 program.command("uninstall").action(() => install(false));
 program
