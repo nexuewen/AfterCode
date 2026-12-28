@@ -1,3 +1,4 @@
+import { stopButton } from "./stop-button.js";
 import { Command, Option } from "commander";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
@@ -27,6 +28,19 @@ export function register(program: Command, getConfig: () => Config) {
   const bench = program
     .command("bench")
     .description("AfterCode Bench · 默认离线");
+  bench
+    .command("stop-button")
+    .description("停止按钮双案例 · 默认离线导出，按文档人工评分")
+    .option("--live", "调用已配置模型生成两份报告，可能消耗额度")
+    .action(async ({ live }) => {
+      console.log(
+        JSON.stringify(
+          await stopButton(live ? getConfig() : undefined),
+          null,
+          2,
+        ),
+      );
+    });
   bench.command("list").action(() => {
     for (const c of cases) console.log(c.id, c.question);
   });

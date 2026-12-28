@@ -1,0 +1,28 @@
+diff --git a/src/chat.ts b/src/chat.ts
+new file mode 100644
+index 0000000..2f33722
+--- /dev/null
++++ b/src/chat.ts
+@@ -0,0 +1,22 @@
++const stop = document.querySelector<HTMLButtonElement>("#stop")!
++let active: AbortController | undefined
++
++stop.addEventListener("click", () => {
++  active?.abort()
++})
++
++export async function ask(text: string) {
++  if (active) throw new Error("A request is already active")
++  const controller = new AbortController()
++  active = controller
++  try {
++    const response = await fetch("/api/reply", {
++      method: "POST",
++      body: text,
++      signal: controller.signal
++    })
++    return await response.text()
++  } finally {
++    active = undefined
++  }
++}
