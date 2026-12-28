@@ -1,5 +1,7 @@
 # AfterCode Bench · v1
 
+独立双案例 · [停止按钮与取消信号](stop-button/README.md) 使用五项人工评分标准。运行 `node dist/cli.js bench stop-button` 离线查看输入，加 `--live` 调用模型生成两份报告，可能消耗额度。该组不计入 v1 统计。
+
 [English quick start](#english-quick-start)
 
 用相同的问题追踪代码证据的变化。每组包含一个共同的修改前片段、三个修改后版本和四个命题。首版共 10 组、30 个独立编写的合成案例、120 次判断。没有使用第三方评测服务、真实对话或私有代码。

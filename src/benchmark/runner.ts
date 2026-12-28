@@ -22,6 +22,20 @@ export function input(c: Case) {
 }
 function task(c: Case): Task {
   const file = "example.ts";
+  return reportTask(c.question, [
+    {
+      file,
+      removed: false,
+      start: 1,
+      code: c.after,
+      patch: createTwoFilesPatch(file, file, c.before + "\n", c.after + "\n"),
+    },
+  ]);
+}
+export function reportTask(
+  prompt: string,
+  pieces: Task["turns"][number]["pieces"],
+): Task {
   return {
     id: "benchmark",
     root: "synthetic",
@@ -31,27 +45,7 @@ function task(c: Case): Task {
     status: "working",
     seen: false,
     archived: false,
-    turns: [
-      {
-        prompt: c.question,
-        last: "",
-        limited: false,
-        pieces: [
-          {
-            file,
-            removed: false,
-            start: 1,
-            code: c.after,
-            patch: createTwoFilesPatch(
-              file,
-              file,
-              c.before + "\n",
-              c.after + "\n",
-            ),
-          },
-        ],
-      },
-    ],
+    turns: [{ prompt, pieces, last: "", limited: false }],
   };
 }
 const rating = z.object({
