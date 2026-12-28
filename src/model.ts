@@ -114,7 +114,7 @@ export async function generate(cfg: Config, t: Task) {
   const r = await ask(
     cfg,
     schema,
-    "用中文向开发者讲清最终实现。按时间给出多轮补丁。title 为简短业务标题，summary 用一句话概括功能和机制。before 是有证据时的旧流程，否则空数组。steps 描述新流程，next 为下游步骤的零起始索引，ref 是对应补丁 id，detail 解释关键源码。decisions 设计选择，impact 影响，risks 边界情况，questions 给出 5 到 8 个同事会问的问题与答案，覆盖上述各方面。refs 引用补丁 id。设计动机无明确证据标推断，无法确认标未知。不能把推测当事实。",
+    "用中文向开发者讲清最终实现。按时间给出多轮补丁。title 为简短业务标题，summary 用一句话概括功能和机制。before 是有证据时的旧流程，否则空数组。steps 描述新流程，next 为下游步骤的零起始索引，ref 是对应补丁 id，detail 解释关键源码。decisions 设计选择，impact 影响，risks 边界情况，questions 给出 5 到 8 个同事会问的问题与答案，覆盖上述各方面。refs 引用补丁 id。设计动机无明确证据标推断，无法确认标未知。不能把推测当事实。每个问题的 a 只描述证据支持的结论，直接相关但未证实的事项放在同一问题的 unknown 字段，没有则填 null。涉及停止流式回答时，在该问答中区分浏览器停止读取、服务端传递上游取消信号、模型实际停止生成和计费。仅有客户端 abort 时，服务端停止生成与计费均未知；有上游取消代码时，引用对应补丁说明信号如何传递，不据此断言模型已停止或不再计费。",
     {
       turns: t.turns.map(({ prompt, last }) => ({ prompt, last })),
       patches: p.map(({ file, patch }, id) => ({ file, patch, id })),

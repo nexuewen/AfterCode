@@ -11,7 +11,7 @@ export function markdown(t: Task) {
     f.confidence +
     "] " +
     f.text +
-    " " +
+    (f.refs.length ? " " : "") +
     f.refs.map((n) => "[#" + (n + 1) + "](#ref-" + (n + 1) + ")").join(" ");
   const section = (name: string, lines: string[]) =>
     "## " + name + "\n\n" + lines.join("\n\n");
@@ -29,7 +29,14 @@ export function markdown(t: Task) {
     section("边界情况", r.risks.map(fact)),
     section(
       "技术问答",
-      r.questions.map((q) => "### " + q.q + "\n\n" + fact(q.a)),
+      r.questions.map(
+        (q) =>
+          "### " +
+          q.q +
+          "\n\n" +
+          fact(q.a) +
+          (q.unknown ? "\n\n[未知] " + q.unknown : ""),
+      ),
     ),
     section(
       "代码变更与核心源码",

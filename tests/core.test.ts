@@ -177,3 +177,52 @@ it("runs a stub Codex CLI subprocess with isolated read-only options", async () 
     process.env.PATH = old;
   }
 }, 15000);
+
+it.each([false, true])(
+  "keeps Stop evidence separate from unknowns through the provider and export (upstream=%s)",
+  async (upstream) => {
+    const input = structuredClone(sample);
+    const report = input.report!;
+    const qa = report.questions.find(
+      (item) => item.q === "停止按钮如何工作？",
+    )!;
+    if (upstream) {
+      const code = [
+        "const upstream = new AbortController()",
+        'res.once("close", () => upstream.abort())',
+        "const stream = model.stream(message, { signal: upstream.signal })",
+      ].join("\n");
+      input.turns[0].pieces.push({
+        file: "api/stream.ts",
+        start: 42,
+        removed: false,
+        code,
+        patch:
+          "-for await (const chunk of model.stream(message)) {\n" +
+          code
+            .split("\n")
+            .map((line) => "+" + line)
+            .join("\n") +
+          "\n+for await (const chunk of stream) {",
+      });
+      qa.a.text += " 服务端在连接关闭时向上游传递取消信号。";
+      qa.a.refs.push(4);
+      qa.unknown = "模型是否实际停止生成、是否继续计费，仍需上游证据。";
+    }
+    // This checks request and rendering fidelity, not a live model's reasoning.
+    mock(report);
+    const result = await generate(cfg, input);
+    const request = JSON.parse(
+      vi.mocked(fetch).mock.calls[0][1]!.body as string,
+    ).messages[0].content;
+    expect(request.includes("upstream.abort()")).toBe(upstream);
+    expect(request).toContain("计费");
+    const answer = markdown({ ...input, report: result })
+      .split("### 停止按钮如何工作？")[1]
+      .split("###")[0];
+    expect(answer).toMatch(/已确认.*fetch.*#1.*#4/);
+    expect(answer.includes("上游传递取消信号")).toBe(upstream);
+    expect(answer.includes("#ref-5")).toBe(upstream);
+    expect(answer).toMatch(/\[未知\].*停止生成.*计费/);
+  },
+);

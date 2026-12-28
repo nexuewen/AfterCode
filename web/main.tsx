@@ -285,10 +285,15 @@ function Reader({ t, list, act }: { t: Task; list: Task[]; act: Function }) {
                     </React.Fragment>
                   ))}
                   <Heading i={7} />
-                  {r.questions.map(({ q, a }, i) => (
+                  {r.questions.map(({ q, a, unknown }, i) => (
                     <details key={i}>
                       <summary>{q}</summary>
                       {fact(a, i)}
+                      {unknown && (
+                        <p>
+                          <b className="badge">未知</b> {unknown}
+                        </p>
+                      )}
                     </details>
                   ))}
                 </>

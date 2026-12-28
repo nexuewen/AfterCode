@@ -32,6 +32,19 @@ try {
   await page.locator("summary").first().click();
   await page.locator("#s7").scrollIntoViewIfNeeded();
   await shot(3);
+  const stop = page
+    .locator("details")
+    .filter({ hasText: "停止按钮如何工作？" });
+  await stop.locator("summary").click();
+  assert.match(
+    await stop.innerText(),
+    /已确认[\s\S]*fetch[\s\S]*#1[\s\S]*#4[\s\S]*未知[\s\S]*服务端.*计费/,
+  );
+  await stop.getByText("#4", { exact: true }).click();
+  await page
+    .locator(".code")
+    .getByText(/src\/chat.ts:34/)
+    .waitFor();
   await page.getByLabel("切换主题").click();
   await page.getByText("30 秒速览").click();
   assert.equal(await page.locator("details").count(), 0);

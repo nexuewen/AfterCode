@@ -24,7 +24,7 @@ export const schema = z.object({
   impact: z.array(fact),
   risks: z.array(fact),
   questions: z
-    .array(z.object({ q: s, a: fact }))
+    .array(z.object({ q: s, a: fact, unknown: s.nullable() }))
     .min(5)
     .max(8),
 });
