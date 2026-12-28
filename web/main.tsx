@@ -206,6 +206,12 @@ function Reader({ t, list, act }: { t: Task; list: Task[]; act: Function }) {
           {t.error && <p>{t.error}</p>}
           {r && (
             <>
+              {r.quality && (
+                <p className="tip">
+                  模型报告未通过检查（{r.quality.reasons.join("、")}
+                  ）。以下为源码静态分析，仅覆盖请求取消路径。
+                </p>
+              )}
               <p className="intro">{r.summary}</p>
               <div className="tabs">
                 {["30 秒速览", "3 分钟掌握", "深入源码"].map((s, i) => (

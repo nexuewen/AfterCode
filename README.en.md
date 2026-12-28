@@ -188,3 +188,7 @@ The technical preview especially needs real-world feedback:
 ## License
 
 [MIT](LICENSE)
+
+### Report checks (source build)
+
+Repeated Q&A, invalid graph edges, conflicting confidence on identical claims and out-of-range source lines can block a report. For supported cancellation snippets, the reader and Markdown can show a clearly labeled static trace instead. No extra model call is made. See [scope and evaluation rules](benchmark/stop-button/README.md).

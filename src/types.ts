@@ -28,7 +28,9 @@ export const schema = z.object({
     .min(5)
     .max(8),
 });
-export type Report = z.infer<typeof schema>;
+export type Report = z.infer<typeof schema> & {
+  quality?: { source: "static"; reasons: string[] };
+};
 export type Turn = {
   prompt: string;
   last: string;

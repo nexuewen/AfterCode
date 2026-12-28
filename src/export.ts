@@ -17,6 +17,13 @@ export function markdown(t: Task) {
     "## " + name + "\n\n" + lines.join("\n\n");
   return [
     "# " + title(t),
+    ...(r.quality
+      ? [
+          "> 模型报告未通过检查（" +
+            r.quality.reasons.join("、") +
+            "）。以下为源码静态分析，仅覆盖请求取消路径。",
+        ]
+      : []),
     r.summary,
     t.turns.some((x) => x.limited) ? "注意：变更仅部分收录。" : "",
     section("实现流程", [
